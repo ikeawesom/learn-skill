@@ -1,6 +1,6 @@
 ---
 name: learn
-description: Turns something you saved (a reel, video, article or your own notes) into a skill, or improves a skill you already have. Use when the user types /learn, or asks to turn a reel, video or article into a skill.
+description: Turns something you saved (a reel, video, article or your own notes) into a skill, or improves a skill you already have. Use when the user runs learn by name (such as /learn or $learn), or asks to turn a reel, video or article into a skill.
 ---
 
 # learn
@@ -27,7 +27,16 @@ Point out any claim you can't check, such as "this doubles your sales". Leave it
 
 ## 3. Check what the user already has
 
-Read the names and descriptions of the skills in `~/.claude/skills/` and in `.claude/skills/` in this folder. Open the ones that look related. If you can't open a folder, say which one.
+Use the skills folders for the tool you are running:
+
+| Tool | Personal skills folder | Project skills folder |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex, Cursor, Antigravity CLI, Gemini CLI | `~/.agents/skills/` | `.agents/skills/` |
+
+If you are something else, or not sure, ask the user.
+
+Read the names and descriptions of the skills in your personal skills folder and in this folder's project skills folder. Open the ones that look related. If you can't open a folder, say which one.
 
 Then pick one:
 
@@ -43,7 +52,7 @@ Keep it short, in this order:
 2. **What you have now:** the related skill, or "nothing yet".
 3. **What I suggest:** new skill, change a skill, or nothing.
 4. **The text:** the whole new file, or the exact lines before and after.
-5. **Where it goes:** `~/.claude/skills/<name>/SKILL.md` to use it everywhere, or `.claude/skills/<name>/SKILL.md` for this folder only.
+5. **Where it goes:** `<name>/SKILL.md` in the personal skills folder to use it everywhere, or in the project skills folder for this folder only. Give the full path.
 
 A new skill needs a short lowercase name with hyphens, and a description that says what it does and when to use it. In the body, write when to use it, the steps, and what to check at the end. The checks only test the listed steps. Add a last line that names the source and who made it, if you know.
 
@@ -55,6 +64,8 @@ Save only what the user agreed to. If they ask for a change, show the new text a
 
 If a skill with that name is already there, don't overwrite it. Ask for a different name, unless the user agreed to change that skill.
 
+If you can't save files, as in a chat window, give the user the text and where to save it.
+
 Don't install, run, commit or send anything else.
 
-Finish by saying where you saved it, and one example of what to type to use it. If it doesn't show up, tell the user to restart Claude Code.
+Finish by saying where you saved it, and one example of how to run it in their tool. If it doesn't show up, tell the user to restart the tool.
